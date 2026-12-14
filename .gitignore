@@ -1,0 +1,4 @@
+*.mp4
+*.mov
+chg-new/.hyperframes/
+node_modules/
