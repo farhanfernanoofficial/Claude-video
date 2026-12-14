@@ -5,167 +5,101 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
+      @font-face { font-family: "Cormorant Garamond"; font-weight: 500; src: url("fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Cormorant Garamond"; font-weight: 600; src: url("fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); }
+
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
-      body { font-family: "Inter", sans-serif; }
+      body { font-family: "Cormorant Garamond", serif; }
 
-      #a-roll { transform-origin: 50% 58%; }
+      .full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-      /* ---------- Hook (0 – 3.3s) ---------- */
-      #hook {
-        position: absolute; left: 70px; right: 70px; top: 240px;
-        display: flex; flex-direction: column; align-items: center; gap: 18px;
-      }
-      #hook .kicker {
-        background: #ffd400; color: #111; font-weight: 900; font-size: 34px;
-        letter-spacing: 0.14em; padding: 10px 26px; border-radius: 999px;
-      }
-      #hook .title {
-        color: #fff; font-weight: 900; font-size: 80px; line-height: 1.0;
-        text-align: center; letter-spacing: -0.02em; text-transform: uppercase;
-        text-shadow: 0 6px 0 rgba(0,0,0,0.35), 0 0 40px rgba(0,0,0,0.45);
-      }
-      #hook .title em { font-style: normal; color: #ffd400; display: inline-block; margin-left: 0.22em; }
-
-      /* ---------- Checklist card (3.3s – end) ---------- */
-      #checklist {
-        position: absolute; left: 90px; top: 240px; width: 560px;
-        background: rgba(12, 12, 12, 0.78); border-radius: 34px;
-        padding: 30px 34px 22px; box-shadow: 0 18px 50px rgba(0,0,0,0.35);
-      }
-      #checklist .head {
-        color: #ffd400; font-weight: 900; font-size: 30px; letter-spacing: 0.14em;
-        margin-bottom: 8px;
-      }
-      #checklist .row {
-        display: flex; align-items: center; gap: 20px;
-        color: #fff; font-weight: 800; font-size: 40px; line-height: 1.1;
-        height: 0; overflow: hidden;
-      }
-      #checklist .tick {
-        flex: none; width: 50px; height: 50px; border-radius: 50%;
-        background: #2bd46a; display: flex; align-items: center; justify-content: center;
-      }
-      #checklist .tick svg { width: 30px; height: 30px; }
-
-      /* ---------- Captions ---------- */
-      #captions {
-        position: absolute; left: 130px; right: 150px; bottom: 1130px;
-        height: 0; display: flex; justify-content: center;
-      }
+      /* Captions: elegant light serif, sentence case, soft shadow (matches the reference) */
+      #captions { position: absolute; inset: 0; pointer-events: none; }
       .cap {
-        position: absolute; bottom: 0; left: 0; right: 0;
-        display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline;
-        column-gap: 28px; row-gap: 0px; opacity: 0;
+        position: absolute; left: 160px; right: 170px;
+        text-align: center; color: #fff;
+        font-family: "Cormorant Garamond", serif; font-weight: 600;
+        font-size: 60px; line-height: 1.12; letter-spacing: 0.005em;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.55), 0 0 18px rgba(0,0,0,0.35);
+        opacity: 0;
       }
-      .w {
-        display: inline-block; color: #fff; font-weight: 900; font-size: 74px;
-        line-height: 1.05; letter-spacing: -0.01em; text-transform: uppercase;
-        -webkit-text-stroke: 10px #000; paint-order: stroke fill;
-        text-shadow: 0 8px 18px rgba(0,0,0,0.45);
-      }
-      .w.key { color: #ffd400; }
+      .cap.low { top: 1160px; }
+      .cap.top { top: 520px; font-size: 66px; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="24.49"
+    <div id="root" data-composition-id="main" data-start="0" data-duration="27.89"
          data-width="1080" data-height="1920">
-      <video id="a-roll" class="clip" src="IMG_3527.mp4" playsinline
-        data-start="0" data-duration="24.49" data-track-index="0" data-has-audio="true"
-        style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
 
-      <div id="hook" class="clip" data-start="0" data-duration="3.6" data-track-index="1">
-        <div class="kicker">HONEST REVIEW</div>
-        <div class="title">Lasagna ni<br />sangat<em>balance!</em></div>
-      </div>
+      <!-- A-roll: the talking clip, its own sound kept -->
+      <video id="a-roll" class="clip full" src="IMG_3527.mp4" playsinline
+        data-start="0" data-duration="24.49" data-track-index="0" data-has-audio="true"></video>
 
-      <div id="checklist" class="clip" data-start="3.3" data-duration="21.19" data-track-index="2">
-        <div class="head">KENAPA SEDAP?</div>
-        <div class="row" id="c1"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Daging banyak</div>
-        <div class="row" id="c2"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Tak terlalu masam</div>
-        <div class="row" id="c3"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Cheese tak kedekut</div>
-        <div class="row" id="c4"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Tak rasa muak</div>
-      </div>
+      <!-- B-roll cutaways over the A-roll (muted, the talk keeps playing underneath) -->
+      <video id="b-tray"  class="clip full" src="assets/broll_tray.mp4"  muted playsinline
+        data-start="3.30"  data-duration="2.10" data-track-index="1"></video>
+      <video id="b-lift"  class="clip full" src="assets/broll_lift.mp4"  muted playsinline
+        data-start="10.06" data-duration="1.94" data-track-index="1"></video>
+      <video id="b-box"   class="clip full" src="assets/broll_box.mp4"   muted playsinline
+        data-start="15.24" data-duration="1.60" data-track-index="1"></video>
+      <video id="b-plate" class="clip full" src="assets/broll_plate.mp4" muted playsinline
+        data-start="18.41" data-duration="2.80" data-track-index="1"></video>
+
+      <!-- CTA, same as the reference: order page with "Order Now www.cesthalal.com" -->
+      <video id="cta" class="clip full" src="assets/cta.mp4" muted playsinline
+        data-start="24.49" data-duration="3.40" data-track-index="2"></video>
+
+      <!-- Background jazz: low under the talk, up for the CTA -->
+      <audio id="bgm" src="assets/bgm_bossa_antigua.mp3"
+        data-start="0" data-duration="24.49" data-media-start="0"
+        data-volume="0.32" data-fade-in="0.8" data-track-index="5"></audio>
+      <audio id="bgm-cta" src="assets/bgm_bossa_antigua.mp3"
+        data-start="24.49" data-duration="3.40" data-media-start="24.49"
+        data-volume="0.8" data-fade-out="1.4" data-track-index="5"></audio>
 
       <div id="captions" class="clip" data-start="0" data-duration="24.49" data-track-index="3"></div>
     </div>
 
     <script>
-      // Word timings from the whisper transcript (transcript.json), spelling corrected.
-      // [text, start, end, isKeyword]
-      const GROUPS = [
-        [["Okay,",0.10,0.56],["rasa",0.56,0.91],["lasagna",1.08,1.59]],
-        [["ni",1.59,1.78],["sangat",1.78,2.34],["balance,",2.34,3.23,1]],
-        [["which",3.30,3.76],["is",3.79,3.93],["daging",4.07,4.42,1],["dia",4.42,4.64],["banyak,",4.64,5.41,1]],
-        [["lepas",5.42,5.66],["tu",5.85,5.92],["tak",5.92,6.08],["terlalu",6.08,6.44],["masam",6.44,6.99,1]],
-        [["And",7.28,7.49],["then",7.73,8.03],["dia",8.03,8.40],["punya,",8.40,9.19]],
-        [["apa",9.28,9.64],["tu?",9.64,10.06],["Tak",10.06,10.24],["kedekut,",10.24,10.75,1]],
-        [["cheese",10.75,11.07,1],["dia",11.07,11.32],["sangat",11.32,11.55],["banyak",11.55,11.92,1]],
-        [["Dan",12.04,12.24],["rasa",12.49,12.70],["dia",12.70,13.03],["tak",13.03,13.36],["terlalu",13.36,14.13]],
-        [["masam",14.13,14.68,1],["lah,",14.68,15.14]],
-        [["sebab",15.24,15.50],["ada",15.50,15.63],["lasagna",15.68,16.10],["yang",16.10,16.34],["akan",16.34,16.58],["beli",16.58,16.84]],
-        [["biasanya",16.84,17.24],["sangat-sangat",17.24,17.96],["masam",17.96,18.28,1]],
-        [["So,",18.41,18.67],["kalau",18.85,19.18],["yang",19.18,19.58],["ni",19.58,19.78],["kita",19.78,20.18]],
-        [["boleh",20.18,20.68],["makan",20.68,21.18],["banyak,",21.18,21.98,1]],
-        [["dia",21.98,22.22],["tak",22.44,22.58],["rasa",22.58,22.98],["muak",22.98,23.38,1],["pun",23.38,23.71]],
+      // Phrase captions, timed to the whisper word timestamps (transcript.json).
+      // [text, start, end, position]
+      const CAPS = [
+        ["Okay, rasa lasagna ni",          0.10,  1.59, "top"],
+        ["sangat balance,",                1.59,  3.25, "top"],
+        ["which is daging dia banyak,",    3.30,  5.41, "low"],
+        ["lepas tu tak terlalu masam.",    5.42,  7.20, "low"],
+        ["And then dia punya,",            7.28,  9.20, "low"],
+        ["apa tu? Tak kedekut,",           9.28, 10.70, "low"],
+        ["cheese dia sangat banyak.",     10.70, 12.00, "low"],
+        ["Dan rasa dia tak terlalu masam lah,", 12.04, 15.16, "low"],
+        ["sebab ada lasagna yang akan beli biasanya", 15.24, 17.10, "low"],
+        ["sangat-sangat masam.",          17.10, 18.34, "low"],
+        ["So, kalau yang ni kita",        18.41, 20.18, "low"],
+        ["boleh makan banyak,",           20.18, 21.98, "low"],
+        ["dia tak rasa muak pun.",        21.98, 24.30, "low"],
       ];
-      const END = 24.49;
 
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      const capRoot = document.getElementById("captions");
+      const root = document.getElementById("captions");
 
-      // ---- Captions: one group on screen at a time, active word pops ----
-      GROUPS.forEach((g, gi) => {
+      CAPS.forEach(([text, a, b, pos]) => {
         const el = document.createElement("div");
-        el.className = "cap";
-        g.forEach(([t, , , key]) => {
-          const s = document.createElement("span");
-          s.className = "w" + (key ? " key" : "");
-          s.textContent = t;
-          el.appendChild(s);
+        el.className = "cap " + pos;
+        el.textContent = text;
+        root.appendChild(el);
+        tl.fromTo(el, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.14, ease: "power1.out" }, a);
+        tl.to(el, { opacity: 0, duration: 0.08, ease: "none" }, b - 0.08);
+      });
+
+      // Slow push-in on each B-roll cutaway, like handheld food shots
+      [["#b-tray", 3.30, 2.10], ["#b-lift", 10.06, 1.94], ["#b-box", 15.24, 1.60], ["#b-plate", 18.41, 2.80]]
+        .forEach(([id, t, d]) => {
+          tl.fromTo(id, { scale: 1.0 }, { scale: 1.06, duration: d, ease: "none" }, t);
         });
-        capRoot.appendChild(el);
 
-        const gStart = g[0][1];
-        const gEnd = gi < GROUPS.length - 1 ? GROUPS[gi + 1][0][1] : END;
-        tl.fromTo(el, { opacity: 0, y: 24, scale: 0.94 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power2.out" }, gStart);
-        tl.set(el, { opacity: 0 }, gEnd);
-
-        [...el.children].forEach((w, wi) => {
-          const [, a, b, key] = g[wi];
-          tl.fromTo(w, { scale: 1 }, { scale: key ? 1.1 : 1.05, duration: 0.08, ease: "power2.out" }, a);
-          tl.to(w, { scale: 1, duration: 0.12, ease: "power2.in" }, Math.max(a + 0.08, b - 0.04));
-          if (!key) {
-            tl.set(w, { color: "#7df0a3" }, a);
-            tl.set(w, { color: "#ffffff" }, b);
-          }
-        });
-      });
-
-      // ---- Hook ----
-      tl.from("#hook .kicker", { y: -40, opacity: 0, duration: 0.35, ease: "back.out(2)" }, 0.05);
-      tl.from("#hook .title", { scale: 0.7, opacity: 0, duration: 0.45, ease: "back.out(1.8)" }, 0.15);
-      tl.to("#hook .title em", { scale: 1.12, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out",
-        display: "inline-block" }, 2.34);
-      tl.to("#hook", { y: -80, opacity: 0, duration: 0.3, ease: "power2.in" }, 3.25);
-
-      // ---- Checklist ----
-      tl.from("#checklist", { x: -80, opacity: 0, duration: 0.4, ease: "power3.out" }, 3.4);
-      [["#c1", 4.07], ["#c2", 6.08], ["#c3", 10.24], ["#c4", 22.44]].forEach(([id, t]) => {
-        tl.fromTo(id, { opacity: 0, x: -30, height: 0 }, { opacity: 1, x: 0, height: 60, duration: 0.3, ease: "power3.out" }, t);
-        tl.from(id + " .tick", { scale: 0, rotation: -90, duration: 0.4, ease: "back.out(2.4)" }, t + 0.05);
-      });
-      tl.to("#c4", { scale: 1.06, transformOrigin: "0% 50%", duration: 0.2, yoyo: true, repeat: 1 }, 22.98);
-
-      // ---- Punch-ins on the footage at the key lines ----
-      [[2.34, 3.25], [10.75, 11.95], [17.24, 18.30], [22.98, 24.0]].forEach(([a, b]) => {
-        tl.to("#a-roll", { scale: 1.08, duration: 0.25, ease: "power2.out" }, a);
-        tl.to("#a-roll", { scale: 1.0, duration: 0.35, ease: "power2.inOut" }, b);
-      });
-
-      tl.set({}, {}, END);
+      tl.set({}, {}, 27.89);
       window.__timelines["main"] = tl;
     </script>
   </body>
