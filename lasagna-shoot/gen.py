@@ -8,7 +8,7 @@ from diffusers import StableDiffusionPipeline, StableDiffusionImg2ImgPipeline, A
 
 M = os.environ.get("SD_MODELS", "models")
 W, H = 576, 1024
-NEG = ("mushrooms, cartoon, illustration, painting, render, cgi, plastic, blurry, lowres, jpeg artifacts, "
+NEG = ("mushy, shapeless, blob, macaroni, spaghetti, noodles, mushrooms, cartoon, illustration, painting, render, cgi, plastic, blurry, lowres, jpeg artifacts, "
        "deformed hands, extra fingers, mutated, text, watermark, logo, oversaturated, burnt, messy")
 STYLE = ("professional food photography, editorial magazine food styling, soft natural window daylight, "
          "light grey concrete table and wall, white ceramic, linen napkin, fresh thyme sprigs, "
