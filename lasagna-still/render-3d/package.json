@@ -1,0 +1,6 @@
+{
+  "name": "lasagna-render-3d",
+  "private": true,
+  "description": "three.js scene for the 9:16 cheesy lasagna still",
+  "dependencies": { "three": "0.170.0" }
+}
